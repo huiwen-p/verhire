@@ -46,7 +46,7 @@ catalog:
   reflect-metadata: ^0.2.2
   rxjs: ^7.8.1
   typeorm: ^0.3.20
-  helmet: ^8.1.0
+  helmet: ^9.0.0
   supertest: ^7.0.0
   "@swc/core": ^1.11.13
   unplugin-swc: ^1.5.11
