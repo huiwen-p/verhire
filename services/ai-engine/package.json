@@ -1,0 +1,13 @@
+{
+  "name": "@verihire/ai-engine",
+  "version": "0.1.0",
+  "description": "Python AI Matching, Reranking & CV Inconsistency service wrapper",
+  "private": true,
+  "scripts": {
+    "dev": "node ../../scripts/run-py.mjs services/ai-engine dev",
+    "lint": "node ../../scripts/run-py.mjs services/ai-engine lint",
+    "typecheck": "node ../../scripts/run-py.mjs services/ai-engine typecheck",
+    "test": "node ../../scripts/run-py.mjs services/ai-engine test",
+    "build": "echo ai-engine uses pyproject.toml / Dockerfile"
+  }
+}

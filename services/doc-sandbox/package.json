@@ -1,0 +1,13 @@
+{
+  "name": "@verihire/doc-sandbox",
+  "version": "0.1.0",
+  "description": "Isolated Document Sandbox Worker for untrusted CV parsing",
+  "private": true,
+  "scripts": {
+    "dev": "node ../../scripts/run-py.mjs services/doc-sandbox dev",
+    "lint": "node ../../scripts/run-py.mjs services/doc-sandbox lint",
+    "typecheck": "node ../../scripts/run-py.mjs services/doc-sandbox typecheck",
+    "test": "node ../../scripts/run-py.mjs services/doc-sandbox test",
+    "build": "echo doc-sandbox uses pyproject.toml / Dockerfile"
+  }
+}
