@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verihire-dataset-builder"
+version = "0.1.0"
+description = "Preprocessing pipeline JD/CV -> benchmark (VeriHire). Xem ../data-preprocessing-pipeline.md"
+requires-python = ">=3.12"
+dependencies = [
+  "pyyaml>=6.0",
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "httpx>=0.28.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+docs = ["pypdf>=4.0", "python-docx>=1.1"]
+viseg = ["pyvi>=0.1.1"]
+embed = ["sentence-transformers>=3.0"]
+dev = ["pytest>=8.3.0,<9.0.0", "ruff>=0.9.0,<1.0.0"]
+
+[project.scripts]
+dataset-builder = "dataset_builder.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["dataset_builder*"]
+
+[tool.setuptools.package-data]
+dataset_builder = ["py.typed"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Từ điển regex/từ khóa và mẫu HTML — giữ trên một dòng để dễ đọc/sửa
+"src/dataset_builder/labeling_html.py" = ["E501"]
+"src/dataset_builder/cv_synth/catalog.py" = ["E501"]
+"src/dataset_builder/sections.py" = ["E501"]
+"src/dataset_builder/extract.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

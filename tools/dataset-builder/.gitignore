@@ -1,0 +1,4 @@
+# Mọi dữ liệu (JD thật, tên công ty, CV, nhãn) nằm trong data/ — không commit
+data/
+.venv/
+*.egg-info/
