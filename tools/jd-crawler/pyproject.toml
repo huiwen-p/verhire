@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verihire-jd-crawler"
+version = "0.1.0"
+description = "Polite, non-commercial JD collector (TopCV, VietnamWorks) for the VeriHire JD-CV benchmark"
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28.0,<1.0.0",
+  "beautifulsoup4>=4.12.0,<5.0.0",
+  "lxml>=5.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0,<9.0.0", "ruff>=0.9.0,<1.0.0"]
+
+[project.scripts]
+jd-crawler = "jd_crawler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["jd_crawler*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# Từ điển từ khóa dạng danh sách dài — giữ nguyên trên một dòng để dễ đọc/sửa
+"src/jd_crawler/clean.py" = ["E501"]
+"src/jd_crawler/report.py" = ["E501"]
