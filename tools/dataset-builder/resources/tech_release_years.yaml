@@ -1,0 +1,34 @@
+# Năm phát hành công khai của công nghệ CỤ THỂ (dùng cho luật TECH_ANACHRONISM ở E4 và F).
+# Chỉ ghi sản phẩm/ngôn ngữ có một mốc phát hành rõ ràng. Đã bỏ (2026-12-23, kiểm toán): khái niệm chung không có
+# năm "ra đời" (ci_cd, llm_genai, mlops, deep_learning, sd_wan, siem_soc), chứng chỉ (cert_cka) và tên mơ hồ
+# (angular: AngularJS 2010 ≠ Angular 2016) và mục gộp nhiều công cụ (terraform_iac = Terraform/Ansible/Puppet/…;
+# bản trước còn ghi Terraform 2011, sai — Terraform phát hành 2014).
+# Với nhãn gộp còn giữ (spring = Spring/Spring Boot, elasticsearch = Elasticsearch/OpenSearch) năm ghi là mốc SỚM
+# NHẤT của các thành phần, nên luật chỉ có thể bỏ sót, không báo nhầm.
+# [UNVERIFIED] Các năm dưới đây ghi theo lịch sử phát hành công khai mà người soạn biết; CHƯA đối chiếu với nguồn
+# chính thức trong phiên làm việc này — phải kiểm lại từng dòng trước khi trích dẫn trong báo cáo.
+docker: 2013
+kubernetes: 2014
+react: 2013
+react_native: 2015
+vue: 2014
+nextjs: 2016
+flutter: 2017
+dart: 2011
+kotlin: 2011
+swift: 2014
+golang: 2009
+rust: 2010
+typescript: 2012
+nodejs: 2009
+nestjs: 2017
+fastapi: 2018
+spring: 2002
+dotnet: 2002
+graphql: 2015
+gcp: 2008
+azure: 2010
+aws: 2006
+elasticsearch: 2010
+mongodb: 2009
+# message_queue gộp nhiều sản phẩm (Kafka 2011, RabbitMQ 2007) nên không đặt mốc chung
