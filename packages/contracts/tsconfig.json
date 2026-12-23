@@ -1,0 +1,10 @@
+{
+  "extends": "@verihire/config/typescript/base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": ".",
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["src", "vitest.config.mts"]
+}
