@@ -1,0 +1,1 @@
+{"root":["./src/main.tsx","./src/vite-env.d.ts","./src/app/app.tsx","./src/features/health/healthpage.tsx","./src/features/health/index.ts","./src/layouts/rootlayout.tsx","./src/shared/api/http-client.spec.ts","./src/shared/api/http-client.ts","./src/shared/lib/utils.ts","./src/test/setup.ts","./vite.config.ts","./vitest.config.ts"],"version":"5.9.3"}

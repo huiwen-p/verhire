@@ -1,0 +1,33 @@
+{
+  "name": "@verihire/mobile",
+  "version": "0.1.0",
+  "description": "VeriHire Candidate Mobile App (Expo / React Native)",
+  "private": true,
+  "type": "module",
+  "main": "expo/AppEntry.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "expo start",
+    "build": "tsc --noEmit",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@verihire/contracts": "workspace:*",
+    "expo": "^52.0.37",
+    "expo-status-bar": "~2.0.1",
+    "react": "catalog:",
+    "react-native": "0.76.7"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@verihire/config": "workspace:*",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

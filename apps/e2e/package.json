@@ -1,0 +1,23 @@
+{
+  "name": "@verihire/e2e",
+  "version": "0.1.0",
+  "description": "End-to-end Playwright verification suite for VeriHire",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@verihire/config": "workspace:*",
+    "@verihire/contracts": "workspace:*",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
+  }
+}
