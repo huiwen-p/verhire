@@ -1,0 +1,281 @@
+# Danh mục kỹ năng song ngữ VeriHire (bước A5) — phiên bản v1
+#
+# Quy ước alias:
+#   - alias viết thường  -> so khớp KHÔNG phân biệt hoa/thường và KHÔNG phân biệt dấu (fold),
+#                            khoảng trắng trong alias khớp với " ", "-", "_" hoặc liền nhau.
+#   - alias có chữ HOA    -> so khớp phân biệt hoa/thường trên văn bản gốc (dùng cho từ viết tắt
+#                            dễ trùng từ tiếng Việt: AI, BA, SOC, IT, Go, R, C...).
+#   - alias "re:<regex>"  -> biểu thức chính quy Python, phân biệt hoa/thường, trên văn bản gốc.
+# Không dùng alias tiếng Việt một âm tiết (dễ khớp nhầm khi bỏ dấu).
+# group: nhóm kỹ năng (dùng cho thống kê phủ và luật M0). kind: skill | cert | language | soft.
+# related: kỹ năng gần (M0 tính khớp một phần). parents: kỹ năng tổng quát hơn.
+
+# ============================== Ngôn ngữ lập trình ==============================
+python: {label: Python, group: programming_language, aliases: [python, python3, lap trinh python]}
+java: {label: Java, group: programming_language, aliases: [java, java core, core java, java se, java ee, j2ee, jakarta ee], related: [kotlin, spring]}
+javascript: {label: JavaScript, group: programming_language, aliases: [javascript, java script, ecmascript, es6, "re:\\bJS\\b"], related: [typescript]}
+typescript: {label: TypeScript, group: programming_language, aliases: [typescript, "re:\\bTS\\b(?=\\s*[/,)])"], related: [javascript]}
+csharp: {label: C#, group: programming_language, aliases: ["c#", c sharp, csharp], related: [dotnet]}
+cpp: {label: C++, group: programming_language, aliases: ["c++", cpp, "c/c++"], related: [c_lang]}
+c_lang: {label: C language, group: programming_language, aliases: ["re:(?<![\\w+#.])C(?=\\s*/\\s*C\\+\\+)", "re:(?i:ngôn ngữ|lập trình|language|programming in|embedded)\\s+C(?![\\w+#])", "re:(?<![\\w+#.])C(?=\\s+(?:programming|language|ngữ))", "re:(?<=[,(/]\\s)C(?=\\s*[,/)])"], related: [cpp, embedded_software]}
+golang: {label: Golang, group: programming_language, aliases: [golang, "re:(?<![\\w-])Go(?=\\s*(?:lang\\b|[,/)]))", "re:(?<=[,(/]\\s)Go\\b", "re:\\bGo\\s+(?:programming|developer|backend)"]}
+rust: {label: Rust, group: programming_language, aliases: ["re:\\bRust\\b"]}
+php: {label: PHP, group: programming_language, aliases: [php], related: [laravel]}
+ruby: {label: Ruby, group: programming_language, aliases: ["re:\\bRuby\\b"], related: [ruby_on_rails]}
+kotlin: {label: Kotlin, group: programming_language, aliases: [kotlin], related: [android, java]}
+swift: {label: Swift, group: programming_language, aliases: ["re:\\bSwift\\b(?!\\s+code)", swiftui], related: [ios]}
+dart: {label: Dart, group: programming_language, aliases: ["re:\\bDart\\b"], related: [flutter]}
+scala: {label: Scala, group: programming_language, aliases: [scala], related: [big_data]}
+r_lang: {label: R language, group: programming_language, aliases: ["re:(?<![\\w-])R(?=\\s*(?:[,/)]|programming|language|Studio|\\s+và|\\s+and))", "re:(?<=[,(/]\\s)R\\b", rstudio, ngon ngu r]}
+sql: {label: SQL, group: database, aliases: [sql, t-sql, tsql, pl/sql, plsql, truy van sql, cau lenh sql]}
+bash_shell: {label: Shell/Bash scripting, group: system_infra, aliases: [bash, shell script, shell scripting, bash script, "re:\\bShell\\b(?=\\s*(?:/|,|script))", sh script]}
+powershell: {label: PowerShell, group: system_infra, aliases: [powershell, power shell]}
+vba: {label: VBA, group: programming_language, aliases: [vba, excel macro, macro excel]}
+abap: {label: SAP ABAP, group: enterprise_app, aliases: [abap, sap abap]}
+matlab: {label: MATLAB, group: programming_language, aliases: [matlab]}
+perl: {label: Perl, group: programming_language, aliases: [perl]}
+objective_c: {label: Objective-C, group: programming_language, aliases: [objective-c, objective c, objc]}
+solidity: {label: Solidity, group: programming_language, aliases: [solidity], related: [blockchain]}
+html_css: {label: HTML/CSS, group: web_frontend, aliases: [html, html5, css, css3, scss, sass, "html/css"]}
+assembly: {label: Assembly, group: hardware_embedded, aliases: [assembly language, assembler, hop ngu]}
+verilog_vhdl: {label: Verilog/VHDL, group: hardware_embedded, aliases: [verilog, systemverilog, vhdl], related: [fpga]}
+
+# ============================== Web / backend frameworks ==============================
+dotnet: {label: .NET, group: framework, aliases: [".net", dotnet, ".net core", "asp.net", ".net framework", "asp.net core", "asp.net mvc", web api .net, entity framework], related: [csharp]}
+spring: {label: Spring/Spring Boot, group: framework, aliases: [spring boot, springboot, spring framework, spring mvc, spring cloud, spring security, spring core, "re:\\bSpring\\b"], related: [java]}
+nodejs: {label: Node.js, group: framework, aliases: [node.js, nodejs, node js, "re:\\bNode\\b(?=\\s*[,/)])"], related: [javascript, express]}
+express: {label: Express.js, group: framework, aliases: [express.js, expressjs, "re:\\bExpress\\b(?=\\s*[,/)]|\\.js)"], related: [nodejs]}
+nestjs: {label: NestJS, group: framework, aliases: [nestjs, nest.js, nest js], related: [nodejs, typescript]}
+django: {label: Django, group: framework, aliases: [django], related: [python]}
+flask: {label: Flask, group: framework, aliases: [flask], related: [python]}
+fastapi: {label: FastAPI, group: framework, aliases: [fastapi], related: [python]}
+laravel: {label: Laravel, group: framework, aliases: [laravel], related: [php]}
+symfony_cakephp: {label: Symfony/CakePHP/CodeIgniter, group: framework, aliases: [symfony, cakephp, codeigniter, yii], related: [php]}
+ruby_on_rails: {label: Ruby on Rails, group: framework, aliases: [ruby on rails, rails, ror], related: [ruby]}
+hibernate_jpa: {label: Hibernate/JPA, group: framework, aliases: [hibernate, jpa, mybatis], related: [java, spring]}
+graphql: {label: GraphQL, group: framework, aliases: [graphql]}
+rest_api: {label: RESTful API, group: framework, aliases: [restful, rest api, restful api, rest apis, web api, web service, web services, api design, thiet ke api, "re:\\bREST\\b"]}
+grpc: {label: gRPC, group: framework, aliases: [grpc, protobuf, protocol buffers]}
+soap: {label: SOAP/XML Web Service, group: framework, aliases: [soap, wsdl, xml web service]}
+microservices: {label: Microservices, group: architecture, aliases: [microservice, microservices, micro service, micro-services, kien truc microservice]}
+system_design: {label: System design / Software architecture, group: architecture, aliases: [system design, software architecture, kien truc phan mem, thiet ke he thong, solution architecture, kien truc he thong, design pattern, design patterns, clean architecture, domain driven design, ddd]}
+oop: {label: OOP, group: software_dev, aliases: [oop, ooad, object oriented, object-oriented, lap trinh huong doi tuong, huong doi tuong]}
+data_structures_algorithms: {label: Data structures & algorithms, group: software_dev, aliases: [data structure, data structures, algorithm, algorithms, cau truc du lieu, giai thuat, thuat toan]}
+message_queue: {label: Message queue (Kafka/RabbitMQ), group: architecture, aliases: [kafka, rabbitmq, activemq, message queue, message broker, mq, pub/sub, nats, apache kafka, ibm mq]}
+caching: {label: Caching (Redis/Memcached), group: database, aliases: [redis, memcached, caching]}
+websocket: {label: WebSocket/Realtime, group: framework, aliases: [websocket, websockets, socket.io, signalr, real-time communication]}
+
+# ============================== Frontend / mobile ==============================
+react: {label: React, group: web_frontend, aliases: ["re:\\bReact\\b(?!\\s+(?:[Nn]ative|quickly|to|on)\\b)", reactjs, react.js, react js, redux, react hooks], related: [javascript, nextjs]}
+nextjs: {label: Next.js, group: web_frontend, aliases: [next.js, nextjs, next js], related: [react]}
+angular: {label: Angular, group: web_frontend, aliases: [angular, angularjs, angular.js], related: [typescript]}
+vue: {label: Vue.js, group: web_frontend, aliases: [vue, vuejs, vue.js, nuxt, nuxtjs, nuxt.js], related: [javascript]}
+jquery: {label: jQuery, group: web_frontend, aliases: [jquery]}
+tailwind_bootstrap: {label: Tailwind/Bootstrap, group: web_frontend, aliases: [tailwind, tailwindcss, bootstrap, material ui, mui, ant design]}
+web_performance: {label: Web performance/SEO kỹ thuật, group: web_frontend, aliases: [web performance, core web vitals, technical seo, lazy loading]}
+android: {label: Android, group: mobile, aliases: [android, android sdk, jetpack compose], related: [kotlin, java]}
+ios: {label: iOS, group: mobile, aliases: [ios, xcode, uikit, cocoapods], related: [swift]}
+flutter: {label: Flutter, group: mobile, aliases: [flutter], related: [dart]}
+react_native: {label: React Native, group: mobile, aliases: [react native, react-native, reactnative], related: [react]}
+mobile_dev: {label: Mobile development, group: mobile, aliases: [mobile app, mobile application, ung dung di dong, lap trinh di dong, lap trinh mobile, mobile development, app mobile]}
+unity_game: {label: Unity/Game development, group: software_dev, aliases: [unity, unity3d, unreal engine, unreal, cocos, game development, phat trien game, lap trinh game]}
+
+# ============================== Cơ sở dữ liệu ==============================
+mysql: {label: MySQL/MariaDB, group: database, aliases: [mysql, mariadb], parents: [sql]}
+postgresql: {label: PostgreSQL, group: database, aliases: [postgresql, postgres, postgre sql, postgre], parents: [sql]}
+sql_server: {label: Microsoft SQL Server, group: database, aliases: [sql server, mssql, ms sql, ms-sql, microsoft sql server, ssms], parents: [sql]}
+oracle_db: {label: Oracle Database, group: database, aliases: [oracle database, oracle db, oracle 11g, oracle 12c, oracle 19c, rman, oracle rman, oracle rac, oracle data guard, "re:\\bOracle\\b(?!\\s+(?:EBS|E-Business|Fusion|Cloud ERP|NetSuite))"], parents: [sql]}
+mongodb: {label: MongoDB, group: database, aliases: [mongodb, mongo db, mongo]}
+nosql: {label: NoSQL, group: database, aliases: [nosql, no-sql, cassandra, couchbase, dynamodb, hbase, firestore]}
+elasticsearch: {label: Elasticsearch/OpenSearch, group: database, aliases: [elasticsearch, elastic search, opensearch, solr]}
+database_admin: {label: Database administration, group: database, aliases: [dba, database administration, database administrator, quan tri co so du lieu, quan tri csdl, quan tri database, backup restore database, database tuning, toi uu truy van, query optimization, performance tuning]}
+database_design: {label: Database design/Modeling, group: database, aliases: [database design, thiet ke co so du lieu, thiet ke csdl, thiet ke database, data modeling, data model, mo hinh du lieu, erd]}
+db2_others: {label: Other RDBMS (DB2/SQLite/Sybase), group: database, aliases: [db2, sqlite, sybase, informix, teradata], parents: [sql]}
+
+# ============================== DevOps / Cloud ==============================
+docker: {label: Docker, group: devops_cloud, aliases: [docker, docker compose, docker-compose, container, containers, containerization], related: [kubernetes]}
+kubernetes: {label: Kubernetes, group: devops_cloud, aliases: [kubernetes, k8s, eks, aks, gke, openshift, rancher, helm], related: [docker]}
+ci_cd: {label: CI/CD, group: devops_cloud, aliases: [ci/cd, cicd, ci cd, continuous integration, continuous delivery, continuous deployment, jenkins, gitlab ci, github actions, azure devops, bamboo, teamcity, argocd, argo cd, circleci, pipeline ci]}
+git: {label: Git, group: tools, aliases: [git, github, gitlab, bitbucket, svn, version control, source control, quan ly ma nguon]}
+aws: {label: AWS, group: devops_cloud, aliases: [aws, amazon web services, ec2, amazon s3, aws s3, lambda, cloudformation, rds, amazon rds, aws lambda], parents: [cloud]}
+azure: {label: Microsoft Azure, group: devops_cloud, aliases: [azure, microsoft azure, azure cloud, entra id, azure ad, azure active directory], parents: [cloud]}
+gcp: {label: Google Cloud, group: devops_cloud, aliases: [gcp, google cloud, google cloud platform, bigquery], parents: [cloud]}
+cloud: {label: Cloud computing, group: devops_cloud, aliases: [cloud, cloud computing, dien toan dam may, dam may, cloud platform, cloud infrastructure, private cloud, public cloud, hybrid cloud, multi-cloud, viettel cloud, fpt cloud, openstack]}
+terraform_iac: {label: Infrastructure as Code (Terraform/Ansible), group: devops_cloud, aliases: [terraform, ansible, puppet, chef, saltstack, infrastructure as code, iac, pulumi]}
+devops: {label: DevOps practices, group: devops_cloud, aliases: [devops, dev ops, sre, site reliability, devsecops, gitops, platform engineering]}
+observability: {label: Monitoring/Observability, group: system_infra, aliases: [monitoring, observability, prometheus, grafana, zabbix, nagios, prtg, elk, elk stack, kibana, logstash, datadog, new relic, splunk observability, solarwinds, cacti, giam sat he thong, giam sat mang]}
+nginx_web_server: {label: Web server (Nginx/Apache/IIS), group: system_infra, aliases: [nginx, apache http, apache server, httpd, iis, tomcat, weblogic, websphere, jboss, wildfly, haproxy, web server]}
+
+# ============================== Mạng (Network) ==============================
+networking_fundamentals: {label: Networking fundamentals (TCP/IP, OSI), group: network, aliases: [tcp/ip, tcp ip, osi, mo hinh osi, networking, computer network, mang may tinh, he thong mang, ha tang mang, network fundamentals, network protocols, giao thuc mang, ipv4, ipv6, subnetting, chia subnet]}
+routing_switching: {label: Routing & Switching, group: network, aliases: [routing, switching, routing and switching, routing & switching, router, switch layer 2, switch layer 3, layer 2, layer 3, l2/l3, dinh tuyen, chuyen mach, static route, inter-vlan], related: [ospf_bgp, vlan]}
+ospf_bgp: {label: Dynamic routing (OSPF/BGP/EIGRP), group: network, aliases: [ospf, bgp, eigrp, RIP, is-is, isis, mpls, dynamic routing, dinh tuyen dong, hsrp, vrrp, glbp], parents: [routing_switching]}
+vlan: {label: VLAN/STP/Etherchannel, group: network, aliases: [vlan, vlans, stp, rstp, spanning tree, etherchannel, lacp, trunking, vtp, 802.1q], parents: [routing_switching]}
+cisco: {label: Cisco IOS/NX-OS, group: network, aliases: [cisco, cisco ios, nx-os, nexus, cisco catalyst, cisco asa, meraki, cisco dna], related: [cert_ccna, routing_switching]}
+juniper_others: {label: Juniper/Huawei/Aruba/HPE networking, group: network, aliases: [juniper, junos, huawei, aruba, hpe networking, h3c, extreme networks, mikrotik, ruijie, draytek, ubiquiti, unifi]}
+firewall: {label: Firewall (Fortinet/Palo Alto/Check Point), group: network, aliases: [firewall, tuong lua, fortinet, fortigate, palo alto, paloalto, check point, checkpoint, sophos, pfsense, ngfw, next-generation firewall, waf, f5 asm, imperva], related: [network_security]}
+vpn: {label: VPN (IPSec/SSL), group: network, aliases: [vpn, ipsec, ssl vpn, site-to-site, site to site, gre tunnel, dmvpn, openvpn, wireguard, anyconnect, globalprotect]}
+sd_wan: {label: SD-WAN/WAN, group: network, aliases: [sd-wan, sdwan, WAN, wan optimization, leased line, kenh truyen, mpls vpn, internet leased line]}
+load_balancer: {label: Load balancer (F5/Citrix ADC), group: network, aliases: [load balancer, load balancing, can bang tai, f5, big-ip, citrix adc, netscaler, a10, kemp]}
+wireless: {label: Wireless/Wi-Fi, group: network, aliases: [wireless, wifi, wi-fi, wlan, access point, mang khong day, wireless lan controller, wlc, 802.11]}
+network_services: {label: DNS/DHCP/NTP/NAT, group: network, aliases: [dns, dhcp, ntp, NAT, PAT, snmp, syslog, netflow, radius, tacacs, tacacs+, ipam]}
+network_troubleshooting: {label: Network troubleshooting, group: network, aliases: [network troubleshooting, xu ly su co mang, khac phuc su co mang, wireshark, packet capture, tcpdump, ping traceroute, phan tich goi tin]}
+network_design: {label: Network design & deployment, group: network, aliases: [network design, thiet ke mang, thiet ke he thong mang, trien khai he thong mang, network deployment, network architecture, kien truc mang, lan/wan, lan wan, mang lan, mang wan, cabling, thi cong mang, structured cabling, data center network, mang trung tam du lieu]}
+network_admin: {label: Network administration/operations, group: network, aliases: [network administration, network admin, quan tri mang, quan tri he thong mang, van hanh mang, van hanh he thong mang, network operations, noc, network operation center, network engineer, ky su mang]}
+sdn_automation: {label: Network automation/SDN, group: network, aliases: [sdn, software defined networking, network automation, tu dong hoa mang, netconf, yang, cisco aci, vmware nsx, nsx-t, netmiko, napalm]}
+qos_voice: {label: QoS/VoIP/UC, group: network, aliases: [qos, voip, voice ip, SIP, asterisk, freepbx, cisco callmanager, cucm, unified communications, tong dai ip, tong dai, call center system, avaya]}
+
+# ============================== Hệ thống / hạ tầng (System) ==============================
+linux: {label: Linux administration, group: system_infra, aliases: [linux, unix, centos, ubuntu, red hat, redhat, rhel, debian, oracle linux, suse, rocky linux, almalinux, aix, solaris, quan tri linux, linux server], related: [bash_shell]}
+windows_server: {label: Windows Server, group: system_infra, aliases: [windows server, window server, win server, windows server 2016, windows server 2019, windows server 2022, may chu windows, quan tri windows], related: [active_directory]}
+active_directory: {label: Active Directory/Group Policy, group: system_infra, aliases: [active directory, ad ds, group policy, gpo, ldap, domain controller, "re:\\bAD\\b(?=\\s*[,/)]|\\s+(?:và|and|domain|server|user))"], related: [windows_server, iam]}
+virtualization: {label: Virtualization (VMware/Hyper-V), group: system_infra, aliases: [virtualization, ao hoa, vmware, vsphere, vcenter, esxi, hyper-v, hyperv, proxmox, kvm, citrix xenserver, xen, nutanix, vdi, vmware horizon, citrix virtual apps, ha tang ao hoa]}
+storage: {label: Storage (SAN/NAS), group: system_infra, aliases: [storage, he thong luu tru, san storage, nas, san switch, iscsi, fibre channel, netapp, dell emc, emc, hpe 3par, pure storage, ceph, raid, object storage, minio]}
+backup_dr: {label: Backup & Disaster recovery, group: system_infra, aliases: [backup, sao luu, phuc hoi du lieu, disaster recovery, drp, dr site, business continuity, bcp, veeam, commvault, acronis, veritas, netbackup, rpo, rto, sao luu du phong]}
+server_hardware: {label: Server hardware, group: system_infra, aliases: [physical server, rack server, blade server, dell poweredge, hpe proliant, ilo, idrac, phan cung may chu]}
+data_center: {label: Data center operations, group: system_infra, aliases: [data center, datacenter, trung tam du lieu, dc operations, phong may chu, server room, UPS, he thong lam mat, crac, tier iii, colocation]}
+email_collab: {label: Email & collaboration (Exchange/M365), group: system_infra, aliases: [exchange server, microsoft exchange, exchange online, office 365, microsoft 365, m365, o365, sharepoint, teams admin, google workspace, g suite, zimbra, mail server, he thong email, quan tri email]}
+system_admin: {label: System administration, group: system_infra, aliases: [system administration, system admin, sysadmin, quan tri he thong, van hanh he thong, quan tri may chu, ky su he thong, system engineer, system operation, it infrastructure, ha tang cntt, ha tang it, it operations, infrastructure management]}
+high_availability: {label: High availability/Clustering, group: system_infra, aliases: [high availability, clustering, cluster, failover, tinh san sang cao, load sharing, pacemaker, keepalived]}
+itsm_itil: {label: ITSM/ITIL processes, group: it_support, aliases: [itsm, itil, servicenow, jira service management, incident management, problem management, change management, quan ly su co, sla, quan ly thay doi, cmdb]}
+
+# ============================== An toàn thông tin (Security) ==============================
+network_security: {label: Network security, group: security, aliases: [network security, an ninh mang, bao mat mang, an toan mang, ids, ips, ids/ips, nac, network access control, ddos, anti-ddos, chong ddos, segmentation], related: [firewall]}
+information_security: {label: Information security, group: security, aliases: [information security, an toan thong tin, an ninh thong tin, bao mat thong tin, cybersecurity, cyber security, it security, infosec, security operations, bao mat he thong, an toan an ninh thong tin, attt]}
+siem_soc: {label: SIEM/SOC monitoring, group: security, aliases: [siem, splunk, qradar, arcsight, microsoft sentinel, azure sentinel, elastic siem, wazuh, logrhythm, "re:\\bSOC\\b", security operations center, trung tam giam sat an ninh, giam sat an ninh mang, security monitoring, soc analyst, soar], related: [incident_response]}
+incident_response: {label: Incident response & forensics, group: security, aliases: [incident response, ung cuu su co, xu ly su co an toan thong tin, xu ly su co bao mat, forensics, digital forensics, dieu tra so, threat hunting, sans incident, dfir]}
+pentest: {label: Penetration testing, group: security, aliases: [penetration testing, pentest, pen test, pentesting, kiem thu xam nhap, danh gia bao mat, red team, red teaming, burp suite, metasploit, nmap, kali linux, sqlmap, ethical hacking, exploit, khai thac lo hong, bug bounty], related: [vulnerability_management, appsec]}
+vulnerability_management: {label: Vulnerability assessment & management, group: security, aliases: [vulnerability assessment, vulnerability management, vulnerability scanning, quan ly lo hong, ra soat lo hong, quet lo hong, nessus, qualys, openvas, rapid7, nexpose, tenable, patch management, va/pt, vapt, cve, cvss]}
+appsec: {label: Application security (OWASP/SAST/DAST), group: security, aliases: [owasp, owasp top 10, application security, appsec, secure coding, lap trinh an toan, sast, dast, iast, sonarqube, checkmarx, fortify, veracode, web security, bao mat ung dung, source code review]}
+iam: {label: Identity & access management (IAM/PAM), group: security, aliases: [iam, identity management, identity and access management, quan ly dinh danh, pam, privileged access, cyberark, okta, sso, single sign-on, mfa, multi-factor, oauth, oauth2, openid connect, saml, keycloak, phan quyen truy cap, zero trust]}
+endpoint_security: {label: Endpoint security (EDR/XDR/AV), group: security, aliases: [endpoint security, edr, xdr, antivirus, anti-virus, phong chong ma doc, crowdstrike, sentinelone, kaspersky, trend micro, symantec, bitdefender, microsoft defender, sophos endpoint, dlp, data loss prevention, mdm, intune]}
+malware_analysis: {label: Malware analysis/Reverse engineering, group: security, aliases: [malware analysis, phan tich ma doc, reverse engineering, dich nguoc, ida pro, ghidra, sandbox analysis]}
+threat_intel: {label: Threat intelligence, group: security, aliases: [threat intelligence, cyber threat intelligence, cti, ioc, mitre att&ck, mitre attack, att&ck, threat modeling, threat model]}
+cryptography_pki: {label: Cryptography/PKI, group: security, aliases: [cryptography, mat ma, ma hoa, encryption, pki, ssl/tls, tls, ssl certificate, chung thu so, hsm, digital signature, chu ky so, kms]}
+security_compliance: {label: Security governance & compliance, group: security, aliases: [iso 27001, iso/iec 27001, iso27001, pci dss, pci-dss, soc 2, nist, nist csf, cis benchmark, cis controls, gdpr, nghi dinh 13, thong tu 09, security policy, chinh sach an toan thong tin, security audit, danh gia rui ro an toan thong tin, it risk, risk assessment, grc, it audit, kiem toan cntt, cobit, cap do an toan he thong thong tin]}
+cloud_security: {label: Cloud security, group: security, aliases: [cloud security, bao mat dam may, cspm, casb, aws security, azure security, security hub, guardduty]}
+
+# ============================== Data / AI ==============================
+data_analysis: {label: Data analysis, group: data_ai, aliases: [data analysis, phan tich du lieu, data analytics, data analyst, exploratory data analysis, eda, phan tich so lieu, xu ly so lieu]}
+bi_tools: {label: BI tools (Power BI/Tableau), group: data_ai, aliases: [power bi, powerbi, tableau, looker, qlik, qlikview, qlik sense, metabase, superset, data studio, looker studio, ssrs, dax, business intelligence, dashboard, bao cao bi]}
+excel: {label: Excel (advanced), group: tools, aliases: [Excel, EXCEL, ms excel, microsoft excel, pivot table, vlookup, google sheets, power query]}
+statistics: {label: Statistics, group: data_ai, aliases: [statistics, thong ke, statistical, xac suat thong ke, hypothesis testing, a/b testing, ab testing, linear regression, logistic regression, hoi quy]}
+machine_learning: {label: Machine learning, group: data_ai, aliases: [machine learning, "re:(?i)\\bhọc máy\\b(?!\\s+tính)", ml, scikit-learn, sklearn, xgboost, lightgbm, random forest, mo hinh hoc may, "re:\\bAI/ML\\b"], related: [deep_learning]}
+deep_learning: {label: Deep learning, group: data_ai, aliases: [deep learning, hoc sau, neural network, mang no-ron, mang neural, pytorch, tensorflow, keras, cnn, rnn, transformer, transformers], parents: [machine_learning]}
+nlp: {label: NLP, group: data_ai, aliases: [nlp, natural language processing, xu ly ngon ngu tu nhien, text mining, named entity, sentiment analysis, hugging face, huggingface, bert]}
+computer_vision: {label: Computer vision, group: data_ai, aliases: [computer vision, thi giac may tinh, xu ly anh, image processing, opencv, object detection, yolo, ocr, segmentation model]}
+llm_genai: {label: LLM/Generative AI, group: data_ai, aliases: [llm, llms, large language model, generative ai, genai, gen ai, ai tao sinh, prompt engineering, RAG, retrieval augmented, langchain, llamaindex, openai, chatgpt, gpt, gemini, claude, fine-tuning, fine tuning, ai agent, ai agents, agentic, vector database, embedding, embeddings, mcp]}
+mlops: {label: MLOps, group: data_ai, aliases: [mlops, ml ops, mlflow, kubeflow, model deployment, model serving, sagemaker, vertex ai, triton]}
+data_engineering: {label: Data engineering/ETL, group: data_ai, aliases: [data engineering, data engineer, etl, elt, data pipeline, data pipelines, ssis, informatica, talend, airflow, apache airflow, dbt, nifi, data integration, tich hop du lieu, odi]}
+big_data: {label: Big data (Spark/Hadoop), group: data_ai, aliases: [big data, du lieu lon, spark, pyspark, apache spark, hadoop, hive, hdfs, flink, databricks, presto, trino, kafka streams]}
+data_warehouse: {label: Data warehouse/Lakehouse, group: data_ai, aliases: [data warehouse, kho du lieu, datawarehouse, dwh, data lake, lakehouse, data mart, snowflake, redshift, synapse, olap, star schema, dimensional modeling, delta lake]}
+data_governance: {label: Data governance/quality, group: data_ai, aliases: [data governance, quan tri du lieu, data quality, chat luong du lieu, data catalog, metadata management, master data, mdm data, data lineage, data management, quan ly du lieu]}
+pandas_numpy: {label: Pandas/NumPy, group: data_ai, aliases: [pandas, numpy, scipy, jupyter, matplotlib, seaborn], related: [python]}
+recommendation_search: {label: Recommender/Search systems, group: data_ai, aliases: [recommendation system, recommender system, he thong goi y, search engine, information retrieval, ranking model]}
+
+# ============================== QA / Test ==============================
+manual_testing: {label: Manual testing, group: qa_test, aliases: [manual test, manual testing, kiem thu thu cong, test case, test cases, testcase, test plan, test scenario, kich ban kiem thu, viet test case, functional testing, kiem thu chuc nang, regression test, regression testing, uat, user acceptance, black box, blackbox, smoke test, exploratory testing]}
+automation_testing: {label: Test automation, group: qa_test, aliases: [automation test, automation testing, test automation, kiem thu tu dong, automated testing, selenium, appium, cypress, playwright, robot framework, katalon, testng, junit, pytest, cucumber, bdd, webdriver, puppeteer], related: [manual_testing]}
+api_testing: {label: API testing, group: qa_test, aliases: [api testing, api test, kiem thu api, postman, soapui, rest assured, rest-assured, newman]}
+performance_testing: {label: Performance testing, group: qa_test, aliases: [performance testing, performance test, load test, load testing, stress test, kiem thu hieu nang, jmeter, gatling, k6, loadrunner]}
+security_testing: {label: Security testing, group: qa_test, aliases: [security testing, kiem thu bao mat], related: [pentest, appsec]}
+unit_testing: {label: Unit/Integration testing, group: software_dev, aliases: [unit test, unit testing, kiem thu don vi, integration test, integration testing, tdd, test driven, jest, mocha, xunit, nunit, mockito]}
+bug_tracking: {label: Bug tracking & test management, group: qa_test, aliases: [bug tracking, defect tracking, testrail, zephyr, qtest, testlink, mantis, bugzilla, quan ly loi]}
+qa_process: {label: QA process & standards, group: qa_test, aliases: [quality assurance, dam bao chat luong phan mem, qa process, sdlc, stlc, cmmi, test strategy]}
+
+# ============================== BA / PM / Product ==============================
+business_analysis: {label: Business analysis, group: ba_pm_product, aliases: [business analysis, phan tich nghiep vu, business analyst, requirement analysis, requirements analysis, phan tich yeu cau, thu thap yeu cau, requirement gathering, requirements gathering, elicitation, srs, brd, frd, use case, use cases, user story, user stories, "re:\\bBA\\b"]}
+process_modeling: {label: Process modeling (BPMN/UML), group: ba_pm_product, aliases: [bpmn, uml, flowchart, so do quy trinh, mo hinh hoa quy trinh, process mapping, activity diagram, sequence diagram, bpr, cai tien quy trinh, business process]}
+wireframe_ux: {label: Wireframe/Prototype/UX, group: ba_pm_product, aliases: [wireframe, wireframes, mockup, mock-up, ui prototype, figma, balsamiq, axure, adobe xd, sketch, ui/ux, ux design, ui design, user experience, user research]}
+project_management: {label: Project management, group: ba_pm_product, aliases: [project management, quan ly du an, quan tri du an, project manager, pmo, ke hoach du an, project plan, waterfall, "re:\\bPM\\b(?!\\s*\\d)", gantt, ms project, microsoft project, quan ly tien do]}
+agile_scrum: {label: Agile/Scrum/Kanban, group: methodology, aliases: [agile, scrum, kanban, SAFe, scrum master, sprint, sprint planning, retrospective, backlog, product backlog, lean]}
+product_management: {label: Product management/ownership, group: ba_pm_product, aliases: [product management, product manager, product owner, quan ly san pham, product roadmap, roadmap, prd, go-to-market, product discovery, okr, kpi san pham]}
+jira_confluence: {label: Jira/Confluence, group: tools, aliases: [jira, confluence, trello, asana, clickup, Notion, redmine, azure boards]}
+sql_for_ba: {label: Data querying for BA, group: ba_pm_product, aliases: [truy van du lieu, data querying], related: [sql]}
+stakeholder_management: {label: Stakeholder management, group: soft_skill, kind: soft, aliases: [stakeholder management, stakeholder, quan ly cac ben lien quan, lam viec voi khach hang, client communication, customer facing]}
+presales_solution: {label: Presales/Solution consulting, group: ba_pm_product, aliases: [presales, pre-sales, pre sales, solution consulting, tu van giai phap, thiet ke giai phap, solution design, solution architect, rfp, ho so thau, technical proposal]}
+it_governance: {label: IT governance/strategy, group: ba_pm_product, aliases: [it governance, quan tri cntt, it strategy, chien luoc cntt, digital transformation, chuyen doi so, enterprise architecture, togaf, kien truc doanh nghiep]}
+
+# ============================== Ứng dụng doanh nghiệp ==============================
+erp: {label: ERP systems, group: enterprise_app, aliases: [erp, he thong erp, odoo, oracle ebs, oracle e-business, oracle fusion, microsoft dynamics, dynamics 365, navision, dynamics nav, dynamics ax, netsuite, infor, epicor, misa, bravo erp, fast accounting]}
+sap: {label: SAP, group: enterprise_app, aliases: [SAP, sap s/4hana, s/4hana, s4hana, sap hana, sap fico, sap fi, sap co, sap mm, sap sd, sap pp, sap wm, sap ewm, sap basis, sap btp, sap bw, sap successfactors, sap ariba, sap b1, sap business one], parents: [erp]}
+crm: {label: CRM systems, group: enterprise_app, aliases: [crm, salesforce, hubspot, zoho crm, dynamics crm, sugarcrm]}
+core_banking: {label: Core banking/Fintech systems, group: enterprise_app, aliases: [core banking, corebanking, t24, temenos, flexcube, payment gateway, cong thanh toan, napas, swift message, iso 8583, iso 20022, internet banking, mobile banking, ekyc, e-kyc, LOS, ngan hang so]}
+mes_industrial_it: {label: MES/Industrial IT, group: enterprise_app, aliases: [MES, manufacturing execution, scada, historian, ot security, iiot, industry 4.0]}
+rpa: {label: RPA/Workflow automation, group: enterprise_app, aliases: [rpa, robotic process automation, uipath, automation anywhere, blue prism, power automate, power apps, low-code, low code, no-code, n8n, zapier, make.com, workflow automation]}
+hospital_his: {label: Hospital IS (HIS/LIS/PACS), group: enterprise_app, aliases: [HIS, LIS, PACS, RIS, EMR, EHR, phan mem benh vien, he thong thong tin benh vien, hl7, fhir]}
+gis: {label: GIS, group: enterprise_app, aliases: [gis, arcgis, qgis, geoserver, postgis, ban do so]}
+blockchain: {label: Blockchain/Web3, group: software_dev, aliases: [blockchain, web3, smart contract, smart contracts, ethereum, defi, nft, hyperledger], related: [solidity]}
+
+# ============================== Phần cứng / nhúng / viễn thông ==============================
+embedded_software: {label: Embedded software/Firmware, group: hardware_embedded, aliases: [embedded, embedded software, embedded system, embedded systems, lap trinh nhung, he thong nhung, firmware, rtos, freertos, bare-metal, bare metal, embedded linux, yocto, device driver, bsp, bootloader], related: [c_lang, microcontroller]}
+microcontroller: {label: Microcontroller (STM32/ARM/AVR), group: hardware_embedded, aliases: [microcontroller, vi dieu khien, mcu, stm32, arm cortex, avr, esp32, esp8266, arduino, renesas, raspberry pi, nxp], related: [embedded_software]}
+automotive_embedded: {label: Automotive (AUTOSAR/CAN), group: hardware_embedded, aliases: [autosar, can bus, can protocol, lin bus, iso 26262, misra, uds, canoe, vector canoe, adas, ecu]}
+hardware_design: {label: Hardware/PCB design, group: hardware_embedded, aliases: [pcb, pcb design, thiet ke mach, mach dien tu, schematic, altium, orcad, cadence allegro, kicad, hardware design, thiet ke phan cung, analog circuit, digital circuit]}
+fpga: {label: FPGA/ASIC/IC design, group: hardware_embedded, aliases: [fpga, asic, ic design, thiet ke vi mach, vi mach, rtl, rtl design, physical design, dft, verification ic, uvm, soc design, semiconductor, ban dan], related: [verilog_vhdl]}
+iot: {label: IoT, group: hardware_embedded, aliases: [iot, internet of things, internet van vat, mqtt, coap, zigbee, lora, lorawan, ble, bluetooth low energy, smart home]}
+communication_protocols: {label: Embedded comm protocols (UART/SPI/I2C), group: hardware_embedded, aliases: [uart, spi, i2c, i2s, usb protocol, modbus, rs485, rs232, ethernet phy, pcie]}
+telecom_core: {label: Mobile core & RAN (2G–5G), group: telecom, aliases: [5g, 4g, lte, 3g, 2g, gsm, umts, RAN, o-ran, open ran, core network, mang loi, epc, 5gc, ims, enodeb, gnodeb, bts, nodeb, vien thong di dong, mang di dong]}
+rf_optimization: {label: RF planning & optimization, group: telecom, aliases: [RF, rf optimization, toi uu vo tuyen, toi uu mang vo tuyen, drive test, rf planning, quy hoach vo tuyen, antenna, anten, microwave, viba]}
+transmission_fiber: {label: Transmission/Optical (SDH/DWDM/GPON), group: telecom, aliases: [transmission, truyen dan, sdh, dwdm, otn, gpon, xpon, ftth, olt, ont, cap quang, fiber optic, optical network, mang quang, mang truyen dan]}
+telecom_general: {label: Telecommunications engineering, group: telecom, aliases: [telecommunication, telecommunications, telecom, vien thong, dien tu vien thong, ky su vien thong, ky thuat vien thong, he thong vien thong, telecom engineer]}
+electronics_measurement: {label: Electronics test & measurement, group: hardware_embedded, aliases: [oscilloscope, may hien song, logic analyzer, multimeter, spectrum analyzer, do kiem dien tu]}
+
+# ============================== Hỗ trợ CNTT (IT support) ==============================
+it_helpdesk: {label: IT helpdesk/End-user support, group: it_support, aliases: [helpdesk, help desk, it helpdesk, it support, ho tro ky thuat, ho tro nguoi dung, technical support, desktop support, end user support, service desk, ho tro cntt, ho tro it, user support, it help desk, l1 support, l2 support, first-line support]}
+pc_hardware: {label: PC/laptop hardware & OS installation, group: it_support, aliases: [cai dat may tinh, cai win, cai dat windows, cai dat phan mem, sua chua may tinh, phan cung may tinh, lap rap may tinh, computer hardware, hardware troubleshooting, pc troubleshooting, ghost, bao tri may tinh, thiet bi van phong, may in, printer, may photocopy, camera, cctv, camera giam sat, may cham cong, thiet bi ngoai vi]}
+windows_client: {label: Windows/macOS client & MS Office, group: it_support, aliases: [windows 10, windows 11, window 10, macos, mac os, microsoft office, ms office, tin hoc van phong, office suite, outlook, he dieu hanh windows]}
+asset_management: {label: IT asset management, group: it_support, aliases: [it asset, quan ly tai san cntt, quan ly thiet bi, asset management, inventory it, license management, quan ly ban quyen]}
+application_support: {label: Application support/Operations, group: it_support, aliases: [application support, app support, ho tro ung dung, ho tro van hanh phan mem, production support, l2 application, l3 support, van hanh ung dung, trien khai phan mem, implementation consultant, dao tao nguoi dung, huong dan su dung phan mem]}
+
+# ============================== Công cụ / khác ==============================
+linux_tools_dev: {label: Dev tooling (IDE/CLI), group: tools, aliases: [visual studio, vs code, vscode, intellij, eclipse, maven, gradle, npm, yarn, webpack, vite]}
+office_documentation: {label: Technical documentation, group: tools, aliases: [technical documentation, tai lieu ky thuat, viet tai lieu, technical writing, soan thao tai lieu, documentation]}
+autocad_cad: {label: AutoCAD/Visio drawing, group: tools, aliases: [autocad, visio, ms visio, microsoft visio, draw.io, lucidchart, ve so do]}
+
+# ============================== Chứng chỉ ==============================
+cert_ccna: {label: CCNA, group: certification, kind: cert, aliases: [ccna], related: [cert_ccnp], parents: [cisco]}
+cert_ccnp: {label: CCNP, group: certification, kind: cert, aliases: [ccnp], related: [cert_ccna, cert_ccie]}
+cert_ccie: {label: CCIE, group: certification, kind: cert, aliases: [ccie], related: [cert_ccnp]}
+cert_cisco_security: {label: Cisco CyberOps/CCNA Security, group: certification, kind: cert, aliases: [cyberops, ccna security, ccnp security]}
+cert_jncia: {label: Juniper JNCIA/JNCIP, group: certification, kind: cert, aliases: [jncia, jncis, jncip, jncie]}
+cert_nse: {label: Fortinet NSE, group: certification, kind: cert, aliases: [nse4, nse 4, nse7, nse 7, fortinet nse, fcp, fortinet certified]}
+cert_pcnse: {label: Palo Alto PCNSA/PCNSE, group: certification, kind: cert, aliases: [pcnsa, pcnse]}
+cert_hcia: {label: Huawei HCIA/HCIP, group: certification, kind: cert, aliases: [hcia, hcip, hcie]}
+cert_comptia: {label: CompTIA (A+/Network+/Security+/CySA+), group: certification, kind: cert, aliases: [comptia, "a+ certification", network+, security+, cysa+, pentest+, casp+, "re:\\bA\\+(?=\\s|,|/|$)"]}
+cert_ceh: {label: CEH, group: certification, kind: cert, aliases: [ceh, certified ethical hacker]}
+cert_oscp: {label: OSCP/OSWE/OSEP, group: certification, kind: cert, aliases: [oscp, oswe, osep, oscp+, offensive security certified]}
+cert_cissp: {label: CISSP, group: certification, kind: cert, aliases: [cissp]}
+cert_cism_cisa: {label: CISM/CISA/CRISC, group: certification, kind: cert, aliases: [cism, cisa, crisc, cgeit]}
+cert_iso27001_la: {label: ISO 27001 Lead Auditor/Implementer, group: certification, kind: cert, aliases: [iso 27001 lead auditor, iso 27001 la, lead auditor, lead implementer, iso 27001 lead implementer]}
+cert_giac: {label: GIAC (GCIH/GCIA...), group: certification, kind: cert, aliases: [giac, gcih, gcia, gpen, gsec, gcfa]}
+cert_ecsa_chfi: {label: EC-Council (ECSA/CHFI/CND), group: certification, kind: cert, aliases: [ecsa, chfi, cnd, ec-council, ecih]}
+cert_security_vendor: {label: Vendor security certs (CCSP, CCSK...), group: certification, kind: cert, aliases: [ccsp, ccsk, sscp, isc2 cc, ewptx, ejpt, crto]}
+cert_mcsa: {label: Microsoft (MCSA/MCSE/AZ-104...), group: certification, kind: cert, aliases: [mcsa, mcse, mcitp, az-104, az-900, az-500, az-305, ms-102, sc-200, sc-300, md-102, microsoft certified]}
+cert_rhcsa: {label: Red Hat RHCSA/RHCE, group: certification, kind: cert, aliases: [rhcsa, rhce, rhca]}
+cert_lpi: {label: Linux LPIC/LFCS, group: certification, kind: cert, aliases: [lpic, lpic-1, lpic-2, lfcs, linux+]}
+cert_vmware: {label: VMware VCP/VCAP, group: certification, kind: cert, aliases: [vcp, vcp-dcv, vcap, vmware certified]}
+cert_aws: {label: AWS Certified, group: certification, kind: cert, aliases: [aws certified, aws solutions architect, aws saa, saa-c03, aws developer associate, aws sysops, aws cloud practitioner]}
+cert_gcp: {label: Google Cloud Certified, group: certification, kind: cert, aliases: [google cloud certified, professional cloud architect, associate cloud engineer]}
+cert_cka: {label: Kubernetes CKA/CKAD/CKS, group: certification, kind: cert, aliases: [cka, ckad, cks]}
+cert_itil: {label: ITIL Foundation, group: certification, kind: cert, aliases: [itil foundation, itil v3, itil v4, itil 4, chung chi itil]}
+cert_pmp: {label: PMP/PRINCE2/CAPM, group: certification, kind: cert, aliases: [pmp, prince2, capm, pmi-acp, pmi acp]}
+cert_scrum: {label: Scrum certifications (PSM/CSM/PSPO), group: certification, kind: cert, aliases: [psm, psm i, csm, cspo, pspo, certified scrum master, professional scrum master]}
+cert_ba: {label: BA certifications (CBAP/CCBA/ECBA/PMI-PBA), group: certification, kind: cert, aliases: [cbap, ccba, ecba, pmi-pba, iiba]}
+cert_istqb: {label: ISTQB, group: certification, kind: cert, aliases: [istqb, istqb foundation, ctfl, ctal]}
+cert_oracle: {label: Oracle OCA/OCP, group: certification, kind: cert, aliases: [oca, ocp, oracle certified]}
+cert_data: {label: Data/AI certifications, group: certification, kind: cert, aliases: [pl-300, dp-203, dp-900, tensorflow developer certificate, databricks certified, google data analytics certificate, snowpro]}
+cert_ipv6_other_net: {label: Other network certs (CWNA/CompTIA Net+), group: certification, kind: cert, aliases: [cwna, cwnp, aruba certified, acma, acmp]}
+
+# ============================== Ngoại ngữ ==============================
+lang_english: {label: English, group: language, kind: language, aliases: [tieng anh, english, toeic, ielts, toefl, ngoai ngu tieng anh, "re:\\bEN\\b(?=\\s*[,/)])"]}
+lang_japanese: {label: Japanese, group: language, kind: language, aliases: [tieng nhat, japanese, jlpt, "re:\\bN[1-5]\\b"]}
+lang_korean: {label: Korean, group: language, kind: language, aliases: [tieng han, korean, topik]}
+lang_chinese: {label: Chinese, group: language, kind: language, aliases: [tieng trung, chinese, mandarin, hsk]}
+
+# ============================== Kỹ năng mềm (không dùng làm kỹ năng bắt buộc khi gán nhãn) ======
+soft_communication: {label: Communication, group: soft_skill, kind: soft, aliases: [communication, ky nang giao tiep, giao tiep tot, communication skills, presentation, thuyet trinh, trinh bay]}
+soft_teamwork: {label: Teamwork, group: soft_skill, kind: soft, aliases: [teamwork, team work, lam viec nhom, team player, collaboration, hop tac]}
+soft_problem_solving: {label: Problem solving/Analytical thinking, group: soft_skill, kind: soft, aliases: [problem solving, problem-solving, giai quyet van de, analytical thinking, analytical skills, tu duy phan tich, tu duy logic, critical thinking, logical thinking]}
+soft_leadership: {label: Leadership/People management, group: soft_skill, kind: soft, aliases: [leadership, lanh dao, team management, quan ly nhom, quan ly doi nhom, people management, coaching, mentoring, dan dat]}
+soft_self_learning: {label: Self-learning/Adaptability, group: soft_skill, kind: soft, aliases: [tu hoc, self-learning, ham hoc hoi, eager to learn, willing to learn, adaptability, thich nghi nhanh, chiu duoc ap luc, chiu ap luc cong viec, work under pressure, time management, quan ly thoi gian]}

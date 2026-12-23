@@ -1,0 +1,17 @@
+# Bảng cấp bậc <-> số năm kinh nghiệm (dùng ở A4 suy cấp bậc, E3 sinh hồ sơ, E4/F kiểm tra).
+# min/max là số năm kinh nghiệm full-time điển hình; rank dùng để tính độ lệch cấp bậc.
+levels:
+  intern:  {rank: 0, min: 0, max: 0.5}
+  fresher: {rank: 1, min: 0, max: 1}
+  junior:  {rank: 2, min: 1, max: 2.5}
+  middle:  {rank: 3, min: 2, max: 5}
+  senior:  {rank: 4, min: 4, max: 9}
+  lead:    {rank: 5, min: 6, max: 14}
+  manager: {rank: 6, min: 7, max: 20}
+# Suy cấp bậc từ số năm tối thiểu yêu cầu (khi tiêu đề và trường cấp bậc của nguồn đều thiếu).
+from_years_min:
+  - {lt: 0.5, level: fresher}
+  - {lt: 2, level: junior}
+  - {lt: 4, level: middle}
+  - {lt: 7, level: senior}
+  - {lt: 99, level: lead}
