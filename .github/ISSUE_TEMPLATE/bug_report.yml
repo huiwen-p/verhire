@@ -1,0 +1,24 @@
+name: Bug Report
+description: Báo cáo lỗi kỹ thuật hoặc sai lệch nghiệp vụ trong VeriHire
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Phân hệ liên quan
+      placeholder: 'ví dụ: apps/api, services/ai-engine, apps/web...'
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả lỗi & cách tái hiện
+      placeholder: 'Các bước tái hiện, kết quả thực tế vs kết quả mong đợi...'
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log / Bằng chứng (nếu có)
+      render: text
