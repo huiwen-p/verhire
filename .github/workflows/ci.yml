@@ -1,0 +1,62 @@
+name: VeriHire CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-ts:
+    name: Verify TypeScript Workspace
+    runs-on: ubuntu-latest
+    env:
+      VERIHIRE_SKIP_PY: '1'
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:commitlint
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  verify-python:
+    name: Verify Python Services
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [services/ai-engine, services/doc-sandbox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: '3.12'
+      - name: Install, lint, typecheck, and test ${{ matrix.service }}
+        working-directory: ${{ matrix.service }}
+        run: |
+          uv sync --all-extras
+          uv run ruff check src tests
+          uv run mypy src
+          uv run pytest
+
+  docker-config-check:
+    name: Validate Docker Compose & Builds
+    runs-on: ubuntu-latest
+    needs: [verify-ts, verify-python]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f infra/docker/docker-compose.dev.yml config -q
+      - run: docker compose -f infra/docker/docker-compose.yml config -q
+      - if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        run: docker compose -f infra/docker/docker-compose.yml build

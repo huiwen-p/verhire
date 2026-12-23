@@ -1,0 +1,126 @@
+name: verihire
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: verihire
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-verihire}
+      POSTGRES_DB: verihire
+    ports:
+      - '127.0.0.1:${VERIHIRE_PG_PORT:-55432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-postgres.sh:/docker-entrypoint-initdb.d/01-init-databases.sh:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U verihire -d verihire']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: pgsty/minio:latest
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-verihirelocal}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-verihirelocal-secret}
+    ports:
+      - '127.0.0.1:19000:9000'
+      - '127.0.0.1:19001:9001'
+    volumes:
+      - minio-data:/data
+
+  doc-sandbox:
+    build:
+      context: ../../services/doc-sandbox
+      dockerfile: Dockerfile
+    networks:
+      - sandbox-internal
+    read_only: true
+    user: '10001:10001'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - '/tmp:rw,noexec,nosuid,size=128m'
+    mem_limit: 512m
+    cpus: '1.0'
+    pids_limit: 64
+    restart: unless-stopped
+
+  ai-engine:
+    build:
+      context: ../../services/ai-engine
+      dockerfile: Dockerfile
+    networks:
+      - default
+    ports:
+      - '127.0.0.1:8001:8001'
+    restart: unless-stopped
+
+  issuer-sim:
+    build:
+      context: ../..
+      dockerfile: apps/issuer-sim/Dockerfile
+    environment:
+      PORT: 3100
+      ISSUER_DATABASE_URL: postgres://verihire_issuer:verihire_issuer@postgres:5432/verihire_issuer
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - default
+    ports:
+      - '127.0.0.1:3100:3100'
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://verihire:${POSTGRES_PASSWORD:-verihire}@postgres:5432/verihire
+      DATABASE_SSL: '0'
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      JWT_SECRET: ${JWT_SECRET:-change-this-production-secret-minimum-32-chars}
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_BUCKET: verihire
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-verihirelocal}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-verihirelocal-secret}
+      AI_ENGINE_URL: http://ai-engine:8001
+      DOC_SANDBOX_URL: http://doc-sandbox:8002
+      ISSUER_SIM_URL: http://issuer-sim:3100
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai-engine:
+        condition: service_started
+      doc-sandbox:
+        condition: service_started
+    networks:
+      - default
+      - sandbox-internal
+    ports:
+      - '127.0.0.1:3000:3000'
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    depends_on:
+      - api
+    ports:
+      - '127.0.0.1:8080:8080'
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  minio-data:
+
+networks:
+  sandbox-internal:
+    internal: true

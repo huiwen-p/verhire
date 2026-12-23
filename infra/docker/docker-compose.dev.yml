@@ -1,0 +1,65 @@
+name: verihire-dev
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: verihire
+      POSTGRES_PASSWORD: verihire
+      POSTGRES_DB: verihire
+    ports:
+      - '127.0.0.1:55432:5432'
+    volumes:
+      - postgres-dev:/var/lib/postgresql/data
+      - ./init-postgres.sh:/docker-entrypoint-initdb.d/01-init-databases.sh:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U verihire -d verihire']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: pgsty/minio:latest
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: verihirelocal
+      MINIO_ROOT_PASSWORD: verihirelocal-secret
+    ports:
+      - '127.0.0.1:19000:9000'
+      - '127.0.0.1:19001:9001'
+    volumes:
+      - minio-dev:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fsS http://127.0.0.1:9000/minio/health/ready || exit 1']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  doc-sandbox:
+    build:
+      context: ../../services/doc-sandbox
+      dockerfile: Dockerfile
+    networks:
+      - sandbox-internal
+    ports:
+      - '127.0.0.1:8002:8002'
+    read_only: true
+    user: '10001:10001'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - '/tmp:rw,noexec,nosuid,size=128m'
+    mem_limit: 512m
+    cpus: '1.0'
+    pids_limit: 64
+    restart: unless-stopped
+
+volumes:
+  postgres-dev:
+  minio-dev:
+
+networks:
+  sandbox-internal:
+    internal: true
