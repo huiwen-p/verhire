@@ -1,0 +1,10 @@
+{
+  "extends": "@verihire/config/typescript/nest.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": ".",
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["src", "test", "vitest.config.mts", "vitest.integration.config.mts"]
+}
