@@ -1,0 +1,41 @@
+{
+  "name": "verihire",
+  "version": "0.1.0",
+  "description": "VeriHire monorepo: smart recruitment with AI matching, W3C VC verification, and defense-in-depth security",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint && eslint bin scripts eslint.config.js",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:integration": "turbo run test:integration",
+    "test:e2e": "turbo run test:e2e",
+    "check": "node bin/check.mjs",
+    "manage": "node scripts/manage.mjs",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml,css}\"",
+    "prepare": "husky",
+    "test:commitlint": "node scripts/commitlint.self-check.mjs"
+  },
+  "prettier": "@verihire/config/prettier",
+  "devDependencies": {
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "@commitlint/lint": "catalog:",
+    "@commitlint/load": "catalog:",
+    "@eslint/js": "catalog:",
+    "@verihire/config": "workspace:*",
+    "eslint": "catalog:",
+    "eslint-config-prettier": "catalog:",
+    "globals": "catalog:",
+    "husky": "catalog:",
+    "lint-staged": "catalog:",
+    "prettier": "catalog:",
+    "turbo": "^2.11.0",
+    "typescript": "catalog:"
+  }
+}

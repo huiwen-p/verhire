@@ -1,0 +1,32 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-prod/
+dist-ui/
+build/
+coverage/
+.turbo/
+.expo/
+.pnpm-store/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+.verihire-local/
+
+# Test artifacts
+playwright-report/
+test-results/
+
+# OS & editor
+.DS_Store
+Thumbs.db

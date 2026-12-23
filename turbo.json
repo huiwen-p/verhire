@@ -1,0 +1,49 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalPassThroughEnv": ["VERIHIRE_SKIP_PY"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "lint": {
+      "dependsOn": ["^build"]
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "outputs": ["coverage/**"]
+    },
+    "test:integration": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": [
+        "TEST_DATABASE_URL",
+        "TEST_MINIO_ENDPOINT",
+        "TEST_MINIO_ACCESS_KEY",
+        "TEST_MINIO_SECRET_KEY",
+        "NODE_ENV"
+      ]
+    },
+    "test:e2e": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "NODE_ENV",
+        "CORS_ORIGIN",
+        "PORT",
+        "CI",
+        "E2E_BASE_URL",
+        "E2E_START_SERVERS",
+        "PLAYWRIGHT_BROWSERS_PATH"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

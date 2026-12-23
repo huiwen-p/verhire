@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+.turbo
+.git
+.venv
+.pnpm-store
+playwright-report
+test-results
+.env
+.env.*
+!.env.example
