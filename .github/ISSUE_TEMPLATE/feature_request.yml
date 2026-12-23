@@ -1,0 +1,19 @@
+name: Feature / Vertical Slice
+description: Đề xuất tính năng mới hoặc Vertical Slice cho VeriHire
+title: '[Slice]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Vấn đề & Mục tiêu (Outcome)
+      placeholder: 'Giải quyết vấn đề gì? Thuộc trụ cột nào trong Đề cương/Rubric?'
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Tiêu chí nghiệm thu đo được (Acceptance Criteria)
+      placeholder: 'Test cases, metrics (NDCG/F1/SUS), hoặc attack scenarios cần đạt...'
+    validations:
+      required: true
